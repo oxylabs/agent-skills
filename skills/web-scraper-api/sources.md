@@ -150,7 +150,6 @@
 | Source | Use Case |
 |--------|----------|
 | `chatgpt` | ChatGPT responses |
-| `perplexity` | Perplexity AI responses |
 
 ## TikTok Shop
 
