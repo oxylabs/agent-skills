@@ -11,6 +11,33 @@
 
 Official agent skills for Oxylabs products. Each skill provides structured instructions that AI agents can use to interact with Oxylabs services.
 
+- [What are Oxylabs Agent Skills?](#what-are-oxylabs-agent-skills)
+- [Available Skills](#available-skills)
+- [Product Routing](#product-routing)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What are Oxylabs Agent Skills?
+
+An agent skill is a directory of instructions an AI coding assistant loads before it writes code.
+With a skill installed, the assistant knows a product's real connection strings, request payloads and
+parameters instead of guessing at them, so the code it produces runs against the actual API rather
+than an invented one.
+
+This repository holds the official skills for **Proxies, Agent Browser, Web Unblocker, Video Data and
+Web Scraper API**. Each one authenticates with that product's own username and password, listed under
+[Configuration](#configuration). Skills for the Oxylabs Web API live in a separate repository,
+[oxylabs/web-api-skills](https://github.com/oxylabs/web-api-skills), and use a Web API key.
+
+Skills teach an agent *how* to work with a product. To let an agent call Oxylabs products directly as
+tools, see the [MCP documentation](https://developers.oxylabs.io/ai-workflows/mcp?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877) — the two
+compose, and installing both is a reasonable default.
+
 ## Available Skills
 
 | Skill | Directory | Description |
@@ -20,6 +47,8 @@ Official agent skills for Oxylabs products. Each skill provides structured instr
 | Web Scraper API | [`skills/web-scraper-api`](skills/web-scraper-api/SKILL.md) | Production-grade web scraping with structured JSON parsing for 40+ targets and geo-targeting |
 | Agent Browser | [`skills/agent-browser`](skills/agent-browser/SKILL.md) | Remote agent browsers via CDP (Playwright/Puppeteer) with built-in request handling and residential proxies |
 | Video Data | [`skills/video-data`](skills/video-data/SKILL.md) | Video data extraction (metadata, subtitles, search, channels) and high-bandwidth proxy video downloads |
+
+> **About the Web Scraper API skill:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. The skill stays here for customers who already use it. For a new integration, use the Web API skills in [oxylabs/web-api-skills](https://github.com/oxylabs/web-api-skills) instead.
 
 ## Product Routing
 
@@ -75,4 +104,68 @@ All skills authenticate via environment variables defined in a `.env` file.
 | `OXY_AB_PASSWORD` | Agent Browser | Agent Browser password |
 | `OXY_HB_ENDPOINT` | Video Data | Dedicated high-bandwidth proxy endpoint (for video downloads) |
 
-Read more on our [agent skills documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/agent-skills/?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877)
+Read more on our [agent skills documentation](https://developers.oxylabs.io/ai-workflows/agent-skills?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877)
+
+## Practical use cases
+
+| Use case | Which skill does the work |
+| --- | --- |
+| Writing a proxy connection string that actually authenticates | `proxies` — entry nodes, geo-targeting, IP rotation and session persistence |
+| Building a Web Scraper API payload for a supported target | `web-scraper-api` — payload fields, custom parsing and geo-targeting for 40+ targets |
+| Automating a real browser from agent code | `agent-browser` — CDP connection, fingerprints, Playwright and Puppeteer |
+| Reaching a page that blocks plain requests | `web-unblocker` — gateways, custom headers, JavaScript rendering and SSL |
+| Collecting video metadata, subtitles or channel data | `video-data` — search, metadata and High-Bandwidth Proxy downloads |
+| Keeping agent-written integrations correct over time | Skills ship with the products, so the agent stops writing parameters that no longer exist |
+
+## Why choose Oxylabs?
+
+- **Official and maintained:** published by Oxylabs alongside the products themselves, so the parameters an agent writes are the parameters the API accepts.
+- **Five products, one install:** Proxies, Agent Browser, Web Unblocker, Video Data and Web Scraper API in a single plugin.
+- **Your credentials stay yours:** skills are instructions in your own workspace; they carry no keys and send nothing anywhere.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What exactly does a skill give my agent?
+
+Instructions, not credentials and not a server. The skill tells the assistant how a product is
+addressed — endpoints, parameter names, authentication shape, output format — so the code it writes
+is valid on the first run.
+
+### Which agents can use these?
+
+Any skills-aware agent. Claude Code installs the whole set as one plugin from the marketplace; other
+agents load the repository with `npx skills add`. Both commands are under
+[Installation](#installation).
+
+### Do I need an Oxylabs account to use the skills?
+
+To read them, no. To run what they produce, yes — each skill calls a product that authenticates with
+its own username and password. The full variable list is under [Configuration](#configuration).
+
+### Should I use skills or the MCP server?
+
+They solve different halves. Skills give the agent judgment — when to use a product and how to
+address it — and need no running process. An MCP server gives the agent typed tools it can call
+directly, and does need a process. Installing both is a reasonable default.
+
+### Where are the Web API skills?
+
+In [oxylabs/web-api-skills](https://github.com/oxylabs/web-api-skills). That repository covers the
+Oxylabs Web API and uses a Web API key; this one covers the five products listed above.
+
+## Learn more
+
+- [Agent Skills documentation](https://developers.oxylabs.io/ai-workflows/agent-skills?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877) — install steps, the skill list and the skills-versus-MCP comparison.
+- [MCP documentation](https://developers.oxylabs.io/ai-workflows/mcp?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877)
+- [All Oxylabs integrations](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877)
+
+Related repositories: [Web API Skills](https://github.com/oxylabs/web-api-skills), [Web API MCP](https://github.com/oxylabs/web-api-mcp), [Oxylabs MCP](https://github.com/oxylabs/oxylabs-mcp), [Web API](https://github.com/oxylabs/web-api)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
