@@ -123,7 +123,7 @@ Read more on our [agent skills documentation](https://developers.oxylabs.io/ai-w
 - **Five products, one install:** Proxies, Agent Browser, Web Unblocker, Video Data and Web Scraper API in a single plugin.
 - **Your credentials stay yours:** skills are instructions in your own workspace; they carry no keys and send nothing anywhere.
 - **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
-- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877).
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=agent-skills&groupid=877).
 - **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
 
 To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
