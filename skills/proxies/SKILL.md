@@ -66,7 +66,7 @@ curl -x "dc.oxylabs.io:8000" \
 
 **ISP proxy:**
 ```bash
-curl -x "isp.oxylabs.io:8001" \
+curl -x "isp.oxylabs.io:8000" \
   -U "user-$OXY_DC_USERNAME:$OXY_DC_PASSWORD" \
   "https://ip.oxylabs.io/location"
 ```
